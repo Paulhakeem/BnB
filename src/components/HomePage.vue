@@ -43,7 +43,7 @@ onUnmounted(() => {
         :key="activeSlide"
         :src="slides[activeSlide].src"
         :alt="slides[activeSlide].alt"
-        class="absolute inset-0 h-full w-full object-cover"
+        class="absolute inset-0 h-full w-full object-cover object-[center_64%]"
       />
     </Transition>
     <div

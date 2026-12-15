@@ -7,7 +7,7 @@
             Get in touch
           </p>
           <h2 class="text-3xl font-semibold leading-tight tracking-tight text-[#18372e] sm:text-4xl">
-            Let’s help plan your stay.
+            Let's help plan your stay.
           </h2>
           <p class="mt-4 leading-7 text-[#66736d]">
             Have a question about the apartment or your dates? Send us a note
@@ -175,5 +175,3 @@ const sendEmail = async () => {
   }
 };
 </script>
-
-<style scoped></style>

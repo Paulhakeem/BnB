@@ -131,7 +131,7 @@ import Contact from "../components/Contact.vue";
     <ThePlace />
 
     <section class="border-y border-[#e7e4dc] bg-white/70">
-      <div class="mx-auto grid max-w-7xl gap-4 px-5 py-8 sm:grid-cols-2 sm:px-8 lg:grid-cols-2 lg:px-10">
+      <div class="mx-auto grid max-w-7xl gap-4 px-5 py-8 sm:grid-cols-2 sm:px-8 lg:px-10">
         <a
           href="mailto:myholidaydeals21@gmail.com"
           class="contact-link"
