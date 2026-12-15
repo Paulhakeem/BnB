@@ -134,6 +134,16 @@ const tours = [
     description:
       "Experience the wide-open landscapes and wildlife of the Masai Mara.",
   },
+  {
+    name: "Serengeti",
+    description:
+      "Explore open plains and remarkable wildlife across Tanzania's Serengeti.",
+  },
+  {
+    name: "Dolphin View",
+    description:
+      "Ask about a coastal dolphin experience around Kenya's southern coast.",
+  },
 ];
 
 const selectedTour = computed(() =>
