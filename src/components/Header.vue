@@ -2,21 +2,21 @@
   <header>
     <nav
       id="nav"
-      class="sticky top-0 z-50 bg-gradient-to-r from-[#3178c6] to-[#1e5aa0] px-6 py-3 shadow-lg backdrop-blur-md"
+      class="border-b border-[#e7e4dc] bg-[#faf8f3]/95 px-6 py-3 backdrop-blur-xl"
     >
       <div
-        class="mx-auto flex max-w-screen-xl flex-wrap items-center justify-between gap-4"
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4"
       >
         <RouterLink
           to="/"
-          class="flex items-center transition-transform duration-300 hover:scale-105"
+          class="flex items-center gap-3 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315d4d]"
         >
           <img
             src="../assets/logo/logo1.jpg"
-            class="logo w-12 rounded-full shadow-md transition-shadow hover:shadow-lg"
+            class="logo h-11 w-11 rounded-xl object-cover shadow-sm"
             alt="My Holiday Deals logo"
           />
-          <span class="ml-3 hidden text-xl font-bold text-white sm:inline"
+          <span class="hidden text-lg font-semibold tracking-tight text-[#18372e] sm:inline"
             >My Holiday Deals</span
           >
         </RouterLink>
@@ -24,8 +24,13 @@
           <li v-for="tab in menuText" :key="tab.link">
             <RouterLink
               :to="tab.link"
-              class="block rounded-lg px-3 py-2 text-sm text-white transition-colors hover:bg-white/10 hover:text-yellow-300"
-              active-class="bg-white/15 text-yellow-200"
+              class="block rounded-full px-4 py-2 text-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#315d4d]"
+              :class="
+                tab.link === '/book-now'
+                  ? 'bg-[#1e4338] font-semibold text-white hover:bg-[#2b5a4b]'
+                  : 'text-[#49564f] hover:bg-[#e9eee8] hover:text-[#203b31]'
+              "
+              active-class="bg-[#e3ebe3] text-[#213b32]"
             >
               {{ tab.text }}
             </RouterLink>

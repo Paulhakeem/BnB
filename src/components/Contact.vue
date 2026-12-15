@@ -1,48 +1,56 @@
 <template>
-  <section
-    class="bg-gradient-to-r from-[#667eea] via-[#764ba2] to-[#f093fb] bg-cover bg-center mb-10 h-auto py-12 relative overflow-hidden"
-  >
-    <!-- Animated background overlay -->
-    <div class="absolute inset-0 bg-black opacity-20"></div>
-
-    <div class="flex flex-wrap gap-8 justify-evenly items-center relative z-10">
-      <div data-aos="fade-up" class="hidden lg:block">
+  <section class="bg-[#f3f0e8] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_0.9fr]">
+      <div class="space-y-6">
+        <div class="max-w-xl">
+          <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#9b6b32]">
+            Get in touch
+          </p>
+          <h2 class="text-3xl font-semibold leading-tight tracking-tight text-[#18372e] sm:text-4xl">
+            Let’s help plan your stay.
+          </h2>
+          <p class="mt-4 leading-7 text-[#66736d]">
+            Have a question about the apartment or your dates? Send us a note
+            and we’ll be happy to help.
+          </p>
+        </div>
         <div
-          class="rounded-lg overflow-hidden shadow-2xl hover:shadow-3xl transition-shadow duration-300 border-4 border-white hover:scale-105 transform transition-transform"
+          data-aos="fade-up"
+          class="overflow-hidden rounded-[1.75rem] border border-[#e5e1d7] bg-white p-2 shadow-lg"
         >
           <iframe
+            title="Map showing Dimash Apartments"
             width="500"
-            height="400"
+            height="350"
             frameborder="0"
             scrolling="no"
             marginheight="0"
             marginwidth="0"
             allowfullscreen
+            class="h-[260px] w-full rounded-[1.25rem] border-0 sm:h-[350px]"
             src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=Dimash%20Apartments+(My%20Holiday%20Deals)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"
-            ><a href="https://www.gps.ie/">gps tracker sport</a></iframe
-          >
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
       </div>
 
-      <div class="w-full md:w-96 px-4 md:px-0">
+      <div class="w-full">
         <form
           ref="form"
           @submit.prevent="sendEmail"
           method="POST"
-          class="w-[100%] bg-white shadow-2xl rounded-2xl p-8 border-0 backdrop-blur-md bg-opacity-95 hover:shadow-3xl transition-shadow duration-300"
+          class="rounded-[1.75rem] border border-[#e5e1d7] bg-white p-6 shadow-[0_20px_60px_rgba(27,52,43,0.08)] sm:p-8"
         >
-          <h2
-            data-aos="zoom-in"
-            class="text-3xl pb-2 font-bold bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent mb-6"
-          >
-            <i class="fa-solid fa-envelope-circle-check"></i> Get in Touch
-          </h2>
-          <p class="text-gray-600 text-sm mb-6">
-            Have questions? We'd love to hear from you!
+          <h3 class="text-xl font-semibold tracking-tight text-[#18372e]">
+            Send a message
+          </h3>
+          <p class="mb-6 mt-2 text-sm leading-6 text-[#718078]">
+            We’ll get back to you as soon as we can.
           </p>
           <div>
-            <div data-aos="fade-up" class="flex flex-col mb-4">
-              <label for="name" class="text-gray-700 font-semibold mb-2"
+            <div class="mb-4 flex flex-col">
+              <label for="name" class="mb-2 text-sm font-semibold text-[#35463e]"
                 >Full Name</label
               >
               <input
@@ -52,12 +60,12 @@
                 type="text"
                 placeholder="John Doe"
                 required
-                class="px-4 py-3 text-gray-700 border-2 border-gray-300 rounded-lg focus:border-[#667eea] focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all duration-300 placeholder-gray-400"
-                autocomplete="off"
+                class="rounded-xl border border-[#d9ded8] px-4 py-3 text-[#253a31] placeholder:text-[#9aa39d] focus:border-[#557c67] focus:outline-none focus:ring-4 focus:ring-[#557c67]/15"
+                autocomplete="name"
               />
             </div>
-            <div data-aos="fade-up" class="flex flex-col mb-4">
-              <label for="email" class="text-gray-700 font-semibold mb-2"
+            <div class="mb-4 flex flex-col">
+              <label for="email" class="mb-2 text-sm font-semibold text-[#35463e]"
                 >Email Address</label
               >
               <input
@@ -67,12 +75,12 @@
                 type="email"
                 placeholder="your@email.com"
                 required
-                class="px-4 py-3 text-gray-700 border-2 border-gray-300 rounded-lg focus:border-[#667eea] focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all duration-300 placeholder-gray-400"
-                autocomplete="off"
+                class="rounded-xl border border-[#d9ded8] px-4 py-3 text-[#253a31] placeholder:text-[#9aa39d] focus:border-[#557c67] focus:outline-none focus:ring-4 focus:ring-[#557c67]/15"
+                autocomplete="email"
               />
             </div>
-            <div data-aos="fade-up" class="flex flex-col mb-6">
-              <label for="message" class="text-gray-700 font-semibold mb-2"
+            <div class="mb-6 flex flex-col">
+              <label for="message" class="mb-2 text-sm font-semibold text-[#35463e]"
                 >Message</label
               >
               <textarea
@@ -82,15 +90,15 @@
                 rows="4"
                 placeholder="Tell us about your holiday dreams..."
                 required
-                class="px-4 py-3 text-gray-700 border-2 border-gray-300 rounded-lg focus:border-[#667eea] focus:outline-none focus:ring-2 focus:ring-purple-200 transition-all duration-300 placeholder-gray-400 resize-none"
+                class="resize-none rounded-xl border border-[#d9ded8] px-4 py-3 text-[#253a31] placeholder:text-[#9aa39d] focus:border-[#557c67] focus:outline-none focus:ring-4 focus:ring-[#557c67]/15"
               ></textarea>
             </div>
           </div>
-          <div data-aos="zoom-in" class="w-full">
+          <div class="w-full">
             <button
               type="submit"
               :disabled="isSending"
-              class="w-full bg-gradient-to-r from-[#ff6b6b] via-[#ee5a6f] to-[#c44569] text-white px-4 py-3 rounded-lg font-bold text-lg cursor-pointer hover:shadow-lg hover:-translate-y-1 transform transition-all duration-300 flex items-center justify-center gap-2"
+              class="flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[#1e4338] px-4 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2b5a4b] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <i class="fa-solid fa-paper-plane"></i>
               {{ isSending ? "Sending..." : "Send Message" }}
@@ -168,16 +176,4 @@ const sendEmail = async () => {
 };
 </script>
 
-<style scoped>
-@media only screen and (max-width: 768px) {
-  iframe {
-    width: 100%;
-    padding-top: 2em;
-  }
-}
-@media only screen and (min-width: 600px) {
-  iframe {
-    padding-top: 1.5em;
-  }
-}
-</style>
+<style scoped></style>

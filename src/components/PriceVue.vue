@@ -1,35 +1,48 @@
 <template>
-  <main
-    class="mt-24 bg-gradient-to-r from-[#ff6b6b] via-[#ee5a6f] to-[#c44569] w-full p-6 md:p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 mx-4 md:mx-0"
-  >
+  <section class="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-10 lg:pb-24">
     <div
-      class="flex flex-col md:flex-row justify-evenly items-center gap-6 md:gap-0"
+      class="relative overflow-hidden rounded-[2rem] bg-[#19392f] px-6 py-8 text-white shadow-[0_24px_70px_rgba(27,52,43,0.16)] sm:px-10 sm:py-10 lg:flex lg:items-center lg:justify-between lg:px-14"
     >
-      <div data-aos="fade-up">
-        <h3 class="text-white text-lg md:text-xl font-bold mb-2">
-          🏠 One Bedroom Apartment
-        </h3>
-        <p class="text-sm md:text-base text-gray-100">
-          Kick back and relax in this calm, stylish space.
+      <div
+        class="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border border-white/10"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -right-8 -top-20 h-56 w-56 rounded-full border border-white/10"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative max-w-2xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#f1bd76]">
+          Make yourself at home
+        </p>
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+          A calm, comfortable stay—without the resort price.
+        </h2>
+        <p class="mt-3 max-w-xl leading-7 text-white/70">
+          Unpack, settle in, and enjoy your own space. Your next easy getaway
+          starts here.
         </p>
       </div>
 
-      <div data-aos="fade-up" class="text-center md:text-right">
-        <p class="text-xs md:text-sm text-gray-100 pb-3">
-          <span class="text-4xl md:text-5xl font-bold text-white">$25</span>
-          <span class="text-lg">Per Night</span>
-        </p>
+      <div
+        class="relative mt-8 flex flex-col gap-5 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between lg:mt-0 lg:ml-10 lg:min-w-[280px] lg:flex-col lg:items-start lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+      >
+        <div>
+          <p class="text-sm text-white/65">One-bedroom apartment</p>
+          <p class="mt-1 flex items-baseline gap-2">
+            <span class="text-4xl font-semibold tracking-tight">$25</span>
+            <span class="text-sm text-white/65">per night</span>
+          </p>
+        </div>
         <RouterLink
           to="/book-now"
-          class="cursor-pointer inline-flex items-center px-6 md:px-8 py-3 md:py-4 bg-white text-sm md:text-base font-bold rounded-full uppercase gap-2 text-[#c44569] hover:bg-gray-100 transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-xl"
+          class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#f1bd76] px-6 font-semibold text-[#18372e] transition hover:-translate-y-0.5 hover:bg-[#ffce8b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          <i class="fa-solid fa-calendar-check"></i>
-          Book Now
-          <i class="fa-solid fa-forward-fast"></i>
+          Check availability
+          <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
         </RouterLink>
       </div>
     </div>
-  </main>
+  </section>
 </template>
-
-<script setup></script>

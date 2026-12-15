@@ -1,126 +1,80 @@
+<script setup>
+import { RouterLink } from "vue-router";
+
+const currentYear = new Date().getFullYear();
+
+const quickLinks = [
+  { label: "Home", to: "/" },
+  { label: "Photo tour", to: "/photo-tour" },
+  { label: "Tours", to: "/tour" },
+  { label: "Book a stay", to: "/book-now" },
+];
+</script>
+
 <template>
-  <footer
-    class="bg-gradient-to-r from-[#1a1a2e] via-[#16213e] to-[#0f3460] text-white py-12 mt-16"
-  >
-    <div class="container mx-auto px-4">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
-        <!-- Brand -->
-        <div class="text-center md:text-left">
-          <h3 class="text-2xl font-bold text-yellow-400 mb-3">
-            My Holiday Deals
-          </h3>
-          <p class="text-gray-300 text-sm">
-            Making holidays affordable and memorable for everyone.
-          </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div>
-          <h4 class="text-lg font-semibold text-yellow-400 mb-4">
-            Quick Links
-          </h4>
-          <ul class="space-y-2 text-sm text-gray-300">
-            <li>
-              <RouterLink to="/" class="hover:text-yellow-300 transition-colors"
-                >Home</RouterLink
-              >
-            </li>
-            <li>
-              <RouterLink
-                to="/tour"
-                class="hover:text-yellow-300 transition-colors"
-                >Tours</RouterLink
-              >
-            </li>
-            <li>
-              <RouterLink
-                to="/book-now"
-                class="hover:text-yellow-300 transition-colors"
-                >Book Now</RouterLink
-              >
-            </li>
-            <li>
-              <a href="#" class="hover:text-yellow-300 transition-colors"
-                >About Us</a
-              >
-            </li>
-          </ul>
-        </div>
-
-        <!-- Contact Info -->
-        <div>
-          <h4 class="text-lg font-semibold text-yellow-400 mb-4">Contact</h4>
-          <ul class="space-y-2 text-sm text-gray-300">
-            <li class="flex items-center gap-2">
-              <i class="fa-solid fa-envelope text-yellow-400"></i>
-              <a
-                href="mailto:myholidaydeals21@gmail.com"
-                class="hover:text-yellow-300 transition-colors"
-                >Email Us</a
-              >
-            </li>
-            <li class="flex items-center gap-2">
-              <i class="fa-solid fa-phone text-yellow-400"></i>
-              <span>+254 769 716705</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Social Links -->
-        <div>
-          <h4 class="text-lg font-semibold text-yellow-400 mb-4">Follow Us</h4>
-          <div class="flex gap-4">
-            <a
-              href="#"
-              class="w-10 h-10 bg-yellow-400 text-[#0f3460] rounded-full flex items-center justify-center hover:bg-white transition-all transform hover:scale-110"
-            >
-              <i class="fa-brands fa-facebook"></i>
-            </a>
-            <a
-              href="#"
-              class="w-10 h-10 bg-yellow-400 text-[#0f3460] rounded-full flex items-center justify-center hover:bg-white transition-all transform hover:scale-110"
-            >
-              <i class="fa-brands fa-twitter"></i>
-            </a>
-            <a
-              href="#"
-              class="w-10 h-10 bg-yellow-400 text-[#0f3460] rounded-full flex items-center justify-center hover:bg-white transition-all transform hover:scale-110"
-            >
-              <i class="fa-brands fa-instagram"></i>
-  
-            </a>
-            <a
-              href="#"
-              class="w-10 h-10 bg-yellow-400 text-[#0f3460] rounded-full flex items-center justify-center hover:bg-white transition-all transform hover:scale-110"
-            >
-              <i class="fa-brands fa-youtube"></i>
-            </a>
-          </div>
-        </div>
+  <footer class="bg-[#152c25] text-white">
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_0.8fr_1fr] lg:px-10 lg:py-16">
+      <div>
+        <RouterLink to="/" class="inline-flex items-center gap-3">
+          <img
+            src="../assets/logo/logo1.jpg"
+            alt=""
+            class="h-11 w-11 rounded-xl object-cover"
+          />
+          <span class="text-lg font-semibold tracking-tight">My Holiday Deals</span>
+        </RouterLink>
+        <p class="mt-4 max-w-sm text-sm leading-6 text-white/65">
+          A comfortable place to settle in, slow down, and make the most of
+          your time away.
+        </p>
       </div>
 
-      <!-- Bottom bar -->
-      <div class="border-t border-gray-600 pt-6 mt-6">
-        <div class="flex flex-col md:flex-row justify-between items-center">
-          <p class="text-gray-400 text-sm">
-            © 2024 My Holiday Deals. All rights reserved.
-          </p>
-          <div class="flex gap-6 text-sm text-gray-400 mt-4 md:mt-0">
-            <a href="#" class="hover:text-yellow-300 transition-colors"
-              >Privacy Policy</a
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-[0.16em] text-[#f1bd76]">
+          Explore
+        </h2>
+        <ul class="mt-4 space-y-3">
+          <li v-for="link in quickLinks" :key="link.to">
+            <RouterLink
+              :to="link.to"
+              class="text-sm text-white/70 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f1bd76]"
             >
-            <a href="#" class="hover:text-yellow-300 transition-colors"
-              >Terms & Conditions</a
-            >
-          </div>
+              {{ link.label }}
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-[0.16em] text-[#f1bd76]">
+          Talk to us
+        </h2>
+        <div class="mt-4 space-y-3 text-sm text-white/70">
+          <a
+            href="mailto:myholidaydeals21@gmail.com"
+            class="flex items-center gap-3 transition hover:text-white"
+          >
+            <i class="fa-regular fa-envelope text-[#f1bd76]" aria-hidden="true"></i>
+            myholidaydeals21@gmail.com
+          </a>
+          <a
+            href="tel:+254769716705"
+            class="flex items-center gap-3 transition hover:text-white"
+          >
+            <i class="fa-solid fa-phone text-[#f1bd76]" aria-hidden="true"></i>
+            +254 769 716705
+          </a>
         </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10"
+      >
+        <p>© {{ currentYear }} My Holiday Deals. All rights reserved.</p>
+        <p>Made for slower mornings and better getaways.</p>
       </div>
     </div>
   </footer>
 </template>
-
-<script setup>
-import { RouterLink } from "vue-router";
-</script>
-
-<style scoped></style>

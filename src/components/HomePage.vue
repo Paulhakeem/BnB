@@ -1,129 +1,172 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 
-import { ref, onMounted, onUnmounted } from "vue";
-
-const images = [
-  new URL("../assets/images/dispencer.jpg", import.meta.url).href,
-  new URL("../assets/images/seatroom.jpg", import.meta.url).href,
-  new URL("../assets/images/tv.jpg", import.meta.url).href,
-  new URL("../assets/images/balcon.jpg", import.meta.url).href,
-  new URL("../assets/images/kitchen.jpg", import.meta.url).href,
-  new URL("../assets/images/bedroom.jpg", import.meta.url).href,
-  new URL("../assets/images/lights.jpg", import.meta.url).href,
+const slides = [
+  {
+    src: new URL("../assets/images/seatroom.jpg", import.meta.url).href,
+    alt: "Bright apartment living room with a blue sofa and balcony windows",
+  },
+  {
+    src: new URL("../assets/images/balcon.jpg", import.meta.url).href,
+    alt: "Private apartment balcony overlooking the neighborhood",
+  },
+  {
+    src: new URL("../assets/images/bedroom.jpg", import.meta.url).href,
+    alt: "Comfortable bedroom in the one-bedroom apartment",
+  },
 ];
-const current = ref(0);
-let slideshowInterval: ReturnType<typeof setInterval>;
+
+const activeSlide = ref(0);
+let slideshowInterval: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
   slideshowInterval = setInterval(() => {
-    current.value = (current.value + 1) % images.length;
-  }, 5000);
+    activeSlide.value = (activeSlide.value + 1) % slides.length;
+  }, 6500);
 });
 
 onUnmounted(() => {
-  clearInterval(slideshowInterval);
+  if (slideshowInterval) clearInterval(slideshowInterval);
 });
 </script>
 
 <template>
-  <div
-    class="h-screen items-center w-full bg-cover bg-center transition-all duration-1000 relative overflow-hidden"
-    :style="{ backgroundImage: `url(${images[current]})` }"
+  <section
+    aria-labelledby="hero-title"
+    class="relative isolate overflow-hidden bg-[#12231f] text-white"
   >
-    <!-- Dark overlay for better text visibility -->
-    <div class="absolute inset-0 bg-black opacity-40"></div>
-
-    <!-- Animated gradient background -->
+    <Transition name="hero-photo">
+      <img
+        :key="activeSlide"
+        :src="slides[activeSlide].src"
+        :alt="slides[activeSlide].alt"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+    </Transition>
     <div
-      class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black opacity-30"
+      class="absolute inset-0 bg-gradient-to-r from-[#10231f]/90 via-[#10231f]/65 to-[#10231f]/10"
+    ></div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-[#10231f]/75 via-transparent to-[#10231f]/15"
     ></div>
 
-    <main
-      class="max-w-3xl px-4 sm:px-6 lg:px-8 flex flex-col justify-center sm:items-center mx-auto size-full relative z-10"
+    <div
+      class="relative mx-auto flex min-h-[min(760px,calc(100svh-4rem))] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 sm:px-8 lg:grid lg:min-h-[680px] lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end lg:gap-16 lg:px-10 lg:pb-24"
     >
-      <div class="text-center px-4 sm:px-6 lg:px-8 animate-fadeIn">
-        <h5
-          class="text-lg sm:text-xl text-yellow-300 font-semibold mb-2 animate-pulse"
-        >
-          ✨ Always Within Your Budget
-        </h5>
-        <h2
-          class="mt-1 sm:mt-3 text-4xl sm:text-6xl lg:text-7xl font-bold text-white sm:text-white drop-shadow-lg"
-        >
-          <span data-aos="zoom-in" data-aos-duration="1000" class="inline-block"
-            >My Holiday Deals</span
-          >
-        </h2>
+      <div class="max-w-3xl pb-8 lg:pb-10">
         <p
-          class="mt-4 text-lg sm:text-xl text-gray-200 font-light drop-shadow-md"
+          class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/90 backdrop-blur-md"
         >
-          Discover your perfect getaway with unbeatable prices
+          <span class="h-2 w-2 rounded-full bg-[#f1bd76]"></span>
+          Your home away from home
         </p>
-      </div>
-      <div
-        class="flex flex-col sm:flex-row items-center justify-center gap-6 mt-10 z-20"
-      >
-        <RouterLink
-          to="/book-now"
-          class="transform hover:scale-110 transition-all duration-300"
+        <h1
+          id="hero-title"
+          class="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl"
         >
-          <button
-            class="font-sans font-bold uppercase text-sm sm:text-base py-4 px-8 rounded-full bg-gradient-to-r from-[#ff6b6b] via-[#ee5a6f] to-[#c44569] text-white text-center shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 backdrop-blur-sm"
+          Make room for
+          <span class="mt-2 block font-light italic text-[#f1bd76]">
+            the good days.
+          </span>
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-7 text-white/80 sm:text-lg">
+          Settle into a bright one-bedroom apartment with a private balcony,
+          comfortable spaces, and the freedom to enjoy your stay at your own
+          pace.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <RouterLink
+            to="/book-now"
+            class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#e6a957] px-7 font-semibold text-[#172722] shadow-[0_12px_35px_rgba(0,0,0,0.2)] transition hover:-translate-y-0.5 hover:bg-[#f0bd76] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <i class="fa-solid fa-calendar-check"></i>
-            Book Now
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </RouterLink>
-        <RouterLink
-          to="/tour"
-          class="transform hover:scale-110 transition-all duration-300"
-        >
-          <button
-            class="font-sans font-bold uppercase text-sm sm:text-base py-4 px-8 rounded-full bg-gradient-to-r from-[#667eea] via-[#764ba2] to-[#f093fb] text-white text-center shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex items-center gap-2 backdrop-blur-sm"
+            Book your stay
+            <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
+          </RouterLink>
+          <RouterLink
+            to="/photo-tour"
+            class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/45 bg-white/10 px-7 font-semibold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <i class="fa-solid fa-compass"></i>
-            Explore Tours
-          </button>
-        </RouterLink>
+            <i class="fa-regular fa-images text-sm" aria-hidden="true"></i>
+            Explore the apartment
+          </RouterLink>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-white/85">
+          <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-bed text-[#f1bd76]" aria-hidden="true"></i>
+            One bedroom
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-cloud-sun text-[#f1bd76]" aria-hidden="true"></i>
+            Private balcony
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <i class="fa-solid fa-utensils text-[#f1bd76]" aria-hidden="true"></i>
+            In-apartment kitchen
+          </span>
+        </div>
       </div>
 
-      <!-- Scroll indicator -->
-      <div
-        class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce"
+      <aside
+        class="mb-2 rounded-3xl border border-white/20 bg-[#12231f]/55 p-6 shadow-2xl backdrop-blur-xl lg:mb-10"
+        aria-label="Nightly rate"
       >
-        <svg
-          class="w-6 h-6 text-white"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
+        <p class="text-sm font-medium text-white/70">A relaxed stay from</p>
+        <p class="mt-2 flex items-baseline gap-2">
+          <span class="text-5xl font-semibold tracking-tight">$25</span>
+          <span class="text-sm text-white/70">/ night</span>
+        </p>
+        <div class="my-5 h-px bg-white/20"></div>
+        <p class="text-sm leading-6 text-white/75">
+          Make yourself at home. We’ll help you plan the rest.
+        </p>
+        <RouterLink
+          to="/book-now"
+          class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#18372e] transition hover:bg-[#f1bd76] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M19 14l-7 7m0 0l-7-7m7 7V3"
-          ></path>
-        </svg>
-      </div>
-    </main>
-  </div>
+          Check your dates
+        </RouterLink>
+      </aside>
+    </div>
+
+    <div
+      class="absolute bottom-5 right-5 z-10 flex gap-2 sm:bottom-7 sm:right-8"
+      role="group"
+      aria-label="Choose a featured apartment photo"
+    >
+      <button
+        v-for="(slide, index) in slides"
+        :key="slide.src"
+        type="button"
+        class="h-2.5 rounded-full bg-white/55 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        :class="activeSlide === index ? 'w-8 bg-[#f1bd76]' : 'w-2.5 hover:bg-white'"
+        :aria-label="`Show apartment photo ${index + 1}`"
+        :aria-pressed="activeSlide === index"
+        @click="activeSlide = index"
+      ></button>
+    </div>
+  </section>
 </template>
 
 <style scoped>
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-photo-enter-active,
+.hero-photo-leave-active {
+  transition: opacity 900ms ease;
 }
 
-.animate-fadeIn {
-  animation: fadeIn 1s ease-out;
+.hero-photo-enter-from,
+.hero-photo-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-enter-active,
+  .hero-photo-leave-active {
+    transition-duration: 1ms;
+  }
 }
 </style>
