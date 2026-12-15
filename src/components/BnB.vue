@@ -1,77 +1,109 @@
 <template>
-  <form
-    class="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl shadow-lg border-2 border-gray-100 hover:shadow-xl transition-all duration-300"
+  <section
+    aria-labelledby="stay-heading"
+    class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
   >
-    <h3
-      class="text-2xl font-bold text-gray-800 mb-6 bg-gradient-to-r from-[#667eea] to-[#764ba2] bg-clip-text text-transparent"
-    >
-      📅 Book Your Stay
-    </h3>
-    <div class="flex flex-col lg:flex-row gap-6 items-start lg:items-end">
-      <div class="flex flex-col">
-        <label for="from-date" class="text-gray-700 font-semibold mb-2"
-          >Check-In</label
-        >
-        <input
-          type="date"
-          id="from-date"
-          name="from-date"
-          class="cursor-pointer text-[#667eea] border-2 border-gray-300 rounded-lg p-3 outline-none w-40 hover:border-[#667eea] focus:border-[#667eea] focus:ring-2 focus:ring-purple-200 transition-all"
-        />
-      </div>
-      <div class="flex flex-col">
-        <label for="to-date" class="text-gray-700 font-semibold mb-2"
-          >Check-Out</label
-        >
-        <input
-          type="date"
-          id="to-date"
-          name="to-date"
-          class="cursor-pointer text-[#667eea] border-2 border-gray-300 rounded-lg p-3 outline-none w-40 hover:border-[#667eea] focus:border-[#667eea] focus:ring-2 focus:ring-purple-200 transition-all"
-        />
-      </div>
+    <div class="mb-6">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#3178c6]">
+        Accommodation
+      </p>
+      <h2 id="stay-heading" class="mt-1 text-2xl font-bold text-slate-900">
+        Your stay
+      </h2>
+      <p class="mt-2 text-sm text-slate-600">
+        Choose your dates and let us know who is coming.
+      </p>
     </div>
-    <div class="flex flex-col lg:flex-row gap-6 items-start lg:items-end mt-6">
-      <div class="flex flex-col">
-        <label for="guests" class="text-gray-700 font-semibold mb-2"
-          >👥 Guests</label
-        >
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="check-in" class="mb-2 block text-sm font-semibold text-slate-700">
+          Check-in
+        </label>
         <input
-          type="number"
-          id="guests"
-          name="guests"
-          min="1"
-          max="10"
-          placeholder="1"
-          class="outline-none border-2 border-gray-300 rounded-lg p-3 w-40 hover:border-[#667eea] focus:border-[#667eea] focus:ring-2 focus:ring-purple-200 transition-all"
+          id="check-in"
+          name="checkIn"
+          type="date"
+          required
+          :min="todayString"
+          :value="modelValue.checkIn"
+          @input="updateField('checkIn', $event.target.value)"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 outline-none transition focus:border-[#3178c6] focus:ring-4 focus:ring-blue-100"
         />
       </div>
 
-      <div class="flex flex-col">
-        <label for="arrival-time" class="text-gray-700 font-semibold mb-2"
-          >🕐 Arrival Time</label
-        >
+      <div>
+        <label for="check-out" class="mb-2 block text-sm font-semibold text-slate-700">
+          Check-out
+        </label>
         <input
-          type="time"
+          id="check-out"
+          name="checkOut"
+          type="date"
+          required
+          :min="minimumCheckOut"
+          :value="modelValue.checkOut"
+          @input="updateField('checkOut', $event.target.value)"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 outline-none transition focus:border-[#3178c6] focus:ring-4 focus:ring-blue-100"
+        />
+      </div>
+
+      <div>
+        <label for="stay-guests" class="mb-2 block text-sm font-semibold text-slate-700">
+          Guests
+        </label>
+        <input
+          id="stay-guests"
+          name="guests"
+          type="number"
+          min="1"
+          max="10"
+          required
+          :value="modelValue.guests"
+          @input="updateField('guests', Number($event.target.value))"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 outline-none transition focus:border-[#3178c6] focus:ring-4 focus:ring-blue-100"
+        />
+      </div>
+
+      <div>
+        <label for="arrival-time" class="mb-2 block text-sm font-semibold text-slate-700">
+          Arrival time <span class="font-normal text-slate-400">(optional)</span>
+        </label>
+        <input
           id="arrival-time"
-          class="cursor-pointer text-[#667eea] border-2 border-gray-300 rounded-lg p-3 outline-none w-40 hover:border-[#667eea] focus:border-[#667eea] focus:ring-2 focus:ring-purple-200 transition-all"
+          name="arrivalTime"
+          type="time"
+          :value="modelValue.arrivalTime"
+          @input="updateField('arrivalTime', $event.target.value)"
+          class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-800 outline-none transition focus:border-[#3178c6] focus:ring-4 focus:ring-blue-100"
         />
       </div>
     </div>
-    <div class="mt-6">
-      <button
-        type="button"
-        class="text-lg py-3 px-8 inline-flex items-center gap-2 text-white bg-gradient-to-r from-[#667eea] via-[#764ba2] to-[#f093fb] rounded-full font-bold hover:shadow-lg hover:scale-110 transform transition-all duration-300 focus:outline-hidden"
-      >
-        <Icon icon="mdi:check-bold" class="text-xl" />
-        Reserve Now
-      </button>
-    </div>
-  </form>
+  </section>
 </template>
 
 <script setup>
-import { Icon } from "@iconify/vue";
-</script>
+import { computed } from "vue";
 
-<style lang="scss" scoped></style>
+const props = defineProps({
+  modelValue: {
+    type: Object,
+    required: true,
+  },
+});
+const emit = defineEmits(["update:modelValue"]);
+
+const today = new Date();
+today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+const todayString = today.toISOString().slice(0, 10);
+const minimumCheckOut = computed(() => {
+  const [year, month, day] = (props.modelValue.checkIn || todayString)
+    .split("-")
+    .map(Number);
+  return new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+});
+
+function updateField(field, value) {
+  emit("update:modelValue", { ...props.modelValue, [field]: value });
+}
+</script>
