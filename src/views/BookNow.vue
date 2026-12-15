@@ -2,8 +2,6 @@
   <main class="min-h-screen bg-slate-50">
     <Sidebar />
     <div class="items-start lg:flex">
-      <BookingMenu />
-
       <div class="mx-auto w-full max-w-screen-xl px-4 py-8 sm:px-6 lg:px-8">
         <div class="mb-8">
           <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#3178c6]">
@@ -149,7 +147,6 @@
 <script setup>
 import { computed, reactive, ref } from "vue";
 import Sidebar from "../components/Sidebar.vue";
-import BookingMenu from "../components/Booking/BookingMenu.vue";
 import BnB from "../components/BnB.vue";
 import Tabs from "../components/Tours/tabs.vue";
 
